@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening A1: A Daily Routine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            /* User Color Palette */
+            --bg-color: #f4f7f9; /* Neutral/Cool Off-White */
+            --primary: #0a2742; /* Dark Blue */
+            --secondary: #a8c4dc; /* Light Blue */
+            --accent: #a61e00; /* Terracotta / Red */
+            --gold: #e2b07e; /* Champagne / Bronze */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Lora', serif;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        header p.subtitle {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .header-top-info {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* CARDS */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(10, 39, 66, 0.06);
+            border-top: 6px solid var(--secondary);
+            transition: transform 0.3s ease;
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .section-card.active { display: block; }
+        .section-card.prep { border-top-color: var(--gold); }
+        .section-card.tasks { border-top-color: var(--primary); }
+        .section-card.shadowing { border-top-color: var(--secondary); }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: var(--primary);
+            border-bottom: 1px solid rgba(168, 196, 220, 0.3);
+            padding-bottom: 15px;
+        }
+
+        /* TIPS */
+        .tip-box {
+            background-color: rgba(226, 176, 126, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: start;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .tip-box i { color: var(--gold); margin-top: 3px; }
+
+        /* TABS */
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--secondary);
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            color: var(--primary);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover { color: var(--accent); opacity: 1; }
+        .tab-btn.active { border-bottom-color: var(--gold); color: var(--primary); opacity: 1; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MATCHING VOCABULARY */
+        .matching-wrapper {
+            display: flex;
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 48%;
+        }
+        .match-item {
+            padding: 15px;
+            background-color: var(--bg-color);
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            user-select: none;
+        }
+        .words-col .match-item { font-weight: 600; font-family: 'Lora', serif; font-size: 1.2rem; }
+        .defs-col .match-item { font-size: 0.95rem; line-height: 1.4; display: flex; align-items: center; justify-content: center; min-height: 60px;}
+        
+        .match-item:hover:not(.matched) { border-color: var(--primary); background-color: white; }
+        .match-item.selected { background-color: var(--primary); color: white; border-color: var(--primary); }
+        .match-item.matched { background-color: #d4edda; border-color: #28a745; color: #155724; pointer-events: none; opacity: 0.6; }
+        .match-item.wrong { animation: shake 0.4s; border-color: var(--accent); background-color: #f8d7da; color: var(--accent); }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* QUIZ */
+        .quiz-question { margin-bottom: 25px; border-bottom: 1px dashed rgba(168, 196, 220, 0.4); padding-bottom: 20px; }
+        .quiz-question:last-child { border-bottom: none; }
+        .quiz-question p { font-weight: 600; margin-bottom: 12px; font-size: 1.1rem; }
+        .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .options.tf { grid-template-columns: 1fr 1fr; }
+        
+        .option-btn {
+            background-color: white; border: 2px solid var(--secondary); color: var(--primary);
+            padding: 12px 20px; border-radius: 6px; cursor: pointer; font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; text-align: left; transition: all 0.2s ease;
+        }
+        .option-btn.center { text-align: center; font-weight: 600; }
+        .option-btn:hover:not(:disabled) { background-color: var(--bg-color); border-color: var(--primary); }
+        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
+        .option-btn.wrong { background-color: #f8d7da; border-color: var(--accent); color: var(--accent); }
+
+        .feedback { margin-top: 10px; font-size: 0.95rem; font-weight: 600; display: none; }
+
+        /* SPLIT LAYOUT */
+        .split-layout { display: grid; grid-template-columns: 1fr 350px; gap: 30px; align-items: start; }
+        
+        .small-video-container { position: sticky; top: 20px; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .small-video-container iframe { width: 100%; aspect-ratio: 16/9; border: none; display: block; }
+
+        .tasks-wrapper h3 { color: var(--primary); border-bottom: 2px solid var(--gold); padding-bottom: 5px; margin-top: 30px; font-family: 'Lora', serif; }
+        .tasks-wrapper h3:first-child { margin-top: 0; }
+        
+        .transcript-box {
+            background-color: var(--bg-color);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--secondary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            height: 500px;
+            overflow-y: auto;
+        }
+
+        .transcript-box p { margin-top: 0; margin-bottom: 15px; }
+        .timestamp { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin-right: 8px; }
+
+        @media (max-width: 850px) {
+            .split-layout { grid-template-columns: 1fr; }
+            .small-video-container { position: static; max-width: 100%; margin: 0 auto 20px auto; }
+            .matching-wrapper { flex-direction: column; }
+            .match-column { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .section-card { padding: 20px; }
+            .tabs-container { padding-bottom: 10px; }
+            .options.tf { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-top-info">
+            <span>Trilha da Fluência</span>
+            <span>•</span>
+            <span>Listening: A1</span>
+        </div>
+        <p class="subtitle">English Lesson</p>
+        <h1>A Daily Routine (Bryan Manning)</h1>
+    </header>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="openTab(event, 'tab-prep')"><i data-lucide="book-open" style="width:18px;"></i> Warm up</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-tasks')"><i data-lucide="check-square" style="width:18px;"></i> Listening Tasks</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab-shadowing')"><i data-lucide="mic" style="width:18px;"></i> Transcript & Shadowing</button>
+    </div>
+
+    <!-- SECTION 1: WARM UP -->
+    <div id="tab-prep" class="section-card prep active">
+        <h2 class="section-title">Warm up: Daily Routine</h2>
+        <p>Before listening, match the words about daily activities with their correct meaning.</p>
+        
+        <div class="matching-wrapper">
+            <div class="match-column words-col" id="words-container">
+                <!-- Words injected via JS -->
+            </div>
+            <div class="match-column defs-col" id="defs-container">
+                <!-- Definitions injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: LISTENING TASKS -->
+    <div id="tab-tasks" class="section-card tasks">
+        <h2 class="section-title">Listening Tasks</h2>
+        <p>Listen to the video on the right and complete the tasks about Bryan's routine.</p>
+
+        <div class="split-layout">
+            <div class="tasks-wrapper">
+                
+                <!-- TASK 1: True or False -->
+                <h3>Task 1: True or False?</h3>
+                
+                <div class="quiz-question" id="tf1">
+                    <p>1. Bryan wakes up at 8:00 in the morning.</p>
+                    <div class="options tf">
+                        <button class="option-btn center" onclick="checkAnswer(this, false, 'tf1')">True</button>
+                        <button class="option-btn center" onclick="checkAnswer(this, true, 'tf1')">False</button>
+                    </div>
+                    <div class="feedback" id="feedback-tf1">He starts every day at 6:30.</div>
+                </div>
+
+                <div class="quiz-question" id="tf2">
+                    <p>2. He goes for a run in the morning.</p>
+                    <div class="options tf">
+                        <button class="option-btn center" onclick="checkAnswer(this, true, 'tf2')">True</button>
+                        <button class="option-btn center" onclick="checkAnswer(this, false, 'tf2')">False</button>
+                    </div>
+                    <div class="feedback" id="feedback-tf2">Yes, he says "then it's off for a run".</div>
+                </div>
+
+                <div class="quiz-question" id="tf3">
+                    <p>3. He has a team meeting at 9:30.</p>
+                    <div class="options tf">
+                        <button class="option-btn center" onclick="checkAnswer(this, true, 'tf3')">True</button>
+                        <button class="option-btn center" onclick="checkAnswer(this, false, 'tf3')">False</button>
+                    </div>
+                    <div class="feedback" id="feedback-tf3">Correct! At 9:30 they have their team meeting.</div>
+                </div>
+
+                <div class="quiz-question" id="tf4">
+                    <p>4. He doesn't like to cook.</p>
+                    <div class="options tf">
+                        <button class="option-btn center" onclick="checkAnswer(this, false, 'tf4')">True</button>
+                        <button class="option-btn center" onclick="checkAnswer(this, true, 'tf4')">False</button>
+                    </div>
+                    <div class="feedback" id="feedback-tf4">False. He says cooking is his "favorite thing".</div>
+                </div>
+
+                <div class="quiz-question" id="tf5">
+                    <p>5. He goes to sleep at 11:00 p.m.</p>
+                    <div class="options tf">
+                        <button class="option-btn center" onclick="checkAnswer(this, true, 'tf5')">True</button>
+                        <button class="option-btn center" onclick="checkAnswer(this, false, 'tf5')">False</button>
+                    </div>
+                    <div class="feedback" id="feedback-tf5">True! "It's off to bed at 11:00 p.m."</div>
+                </div>
+
+                <!-- TASK 2: Multiple Choice -->
+                <h3>Task 2: Multiple Choice</h3>
+                
+                <div class="quiz-question" id="mc1">
+                    <p>1. Where do Bryan and Court go at 8:30?</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc1')">A. To the park.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'mc1')">B. They leave to go to work.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc1')">C. They go back to bed.</button>
+                    </div>
+                    <div class="feedback" id="feedback-mc1">At 8:30, Court and he leave to go to work.</div>
+                </div>
+
+                <div class="quiz-question" id="mc2">
+                    <p>2. What do they always do on their way to work?</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'mc2')">A. They stop at Dunkin Donuts.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc2')">B. They take a bus.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc2')">C. They listen to music.</button>
+                    </div>
+                    <div class="feedback" id="feedback-mc2">He says "we always stop at Dunkin Donuts".</div>
+                </div>
+
+                <div class="quiz-question" id="mc3">
+                    <p>3. What does Bryan do during lunch time?</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc3')">A. He goes to the gym.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'mc3')">B. He sleeps.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'mc3')">C. He gets through his emails.</button>
+                    </div>
+                    <div class="feedback" id="feedback-mc3">Lunch time is when he gets through the majority of his emails using text-to-speech.</div>
+                </div>
+
+                <!-- TASK 3: Meanings -->
+                <h3>Task 3: Expressions with the same meaning</h3>
+                <p>Choose the option that has the same meaning as the sentence from the video.</p>
+                
+                <div class="quiz-question" id="m1">
+                    <p>1. "We swing by the grocery store."</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm1')">A. We play a game.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'm1')">B. We go to the supermarket to buy food.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm1')">C. We go to sleep.</button>
+                    </div>
+                    <div class="feedback" id="feedback-m1"></div>
+                </div>
+
+                <div class="quiz-question" id="m2">
+                    <p>2. "I start cooking."</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'm2')">A. I prepare food to eat.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm2')">B. I eat my lunch.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm2')">C. I clean the kitchen.</button>
+                    </div>
+                    <div class="feedback" id="feedback-m2"></div>
+                </div>
+
+                <div class="quiz-question" id="m3">
+                    <p>3. "It's off to bed."</p>
+                    <div class="options">
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm3')">A. We wake up.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, false, 'm3')">B. We buy a new bed.</button>
+                        <button class="option-btn" onclick="checkAnswer(this, true, 'm3')">C. It is time to go to sleep.</button>
+                    </div>
+                    <div class="feedback" id="feedback-m3"></div>
+                </div>
+
+            </div>
+            
+            <div class="small-video-container">
+                <iframe src="https://www.youtube.com/embed/V_ZtLpOpHmg?start=9" title="Bryan Manning Forbes Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: TRANSCRIPT & SHADOWING -->
+    <div id="tab-shadowing" class="section-card shadowing">
+        <h2 class="section-title">Transcript & Shadowing</h2>
+        
+        <div class="tip-box" style="background-color: rgba(168, 196, 220, 0.2); border-left-color: var(--primary);">
+            <i data-lucide="mic" style="color: var(--primary);"></i>
+            <div>
+                <strong>Shadowing Technique:</strong> Dê o play no vídeo. Acompanhe a leitura da transcrição abaixo e tente <strong>falar em voz alta ao mesmo tempo</strong> que o Bryan! Imite a entonação, as pausas e a velocidade dele. Isso ajudará incrivelmente na sua fluência e pronúncia.
+            </div>
+        </div>
+
+        <div class="split-layout">
+            <div class="transcript-box">
+                <p><span class="timestamp">00:00</span> I'm Brian Manning, co-founder of Two Blind Brothers. I turned a diagnosis of legal blindness into one of the fastest growing cause-driven companies in the country.</p>
+                <p><span class="timestamp">00:13</span> I start every day at 6:30 with a hug for my fiancee Court, and then we spend 30 minutes just laughing and talking and setting daily goals.</p>
+                <p><span class="timestamp">00:23</span> Then it's off for a run. It's where I get my most creative thinking done, and it de-stresses me. Throughout the day whenever I have my headphones in, I'm listening to an audiobook at 2 times speed.</p>
+                <p><span class="timestamp">00:34</span> 8:30 Court and I leave to go to work. We always stop at Dunkin Donuts. When you're visually impaired everyone is your best friend until you find out who they are.</p>
+                <p><span class="timestamp">00:44</span> Never underestimate the power of small talk, it makes a big city feel like a small town.</p>
+                <p><span class="timestamp">00:48</span> At 9:30 we have our team meeting. It's all about tweaking goals and updating on projects. Every week we sit down and brainstorm new ideas for campaigns, and then immediately film.</p>
+                <p><span class="timestamp">01:04</span> Lunch time. And this is when I get through the majority of my emails. I use text-to-speech so I can listen at two or three hundred words a minute while I reply.</p>
+                <p><span class="timestamp">01:19</span> This afternoon Court and I are spending a lot of time working on new product launches...</p>
+                <p><span class="timestamp">01:46</span> After work we swing by the grocery store to pick up some ingredients. Court starts prepping and I start cooking. It's my favorite thing.</p>
+                <p><span class="timestamp">01:52</span> We never talk about work while cooking, it separates our personal and business lives. We do some wedding planning and then pack for a keynote Brad and I are giving on Wednesday in Austin.</p>
+                <p><span class="timestamp">02:04</span> We play a hand or two of gin rummy and it's off to bed at 11:00 p.m. to have a little bit more fun tomorrow.</p>
+            </div>
+            
+            <div class="small-video-container">
+                <iframe src="https://www.youtube.com/embed/V_ZtLpOpHmg?start=9" title="Bryan Manning Forbes Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // TABS LOGIC
+    function openTab(evt, tabName) {
+        const tabContents = document.querySelectorAll('.section-card');
+        tabContents.forEach(content => content.classList.remove('active'));
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+
+    // PREPARATION TASK: VOCABULARY MATCHING LOGIC
+    const vocabData = [
+        { id: 'v1', word: 'Blind', def: 'Unable to see.' },
+        { id: 'v2', word: 'Run', def: 'To move fast on your feet for exercise.' },
+        { id: 'v3', word: 'Meeting', def: 'When people come together to talk about work.' },
+        { id: 'v4', word: 'Grocery store', def: 'A supermarket or shop where you buy food.' },
+        { id: 'v5', word: 'Cook', def: 'To make food to eat.' },
+        { id: 'v6', word: 'Bed', def: 'A piece of furniture where you sleep.' }
+    ];
+
+    function renderMatchingGame() {
+        const wordsCol = document.getElementById('words-container');
+        const defsCol = document.getElementById('defs-container');
+        
+        if(!wordsCol || !defsCol) return;
+
+        // Render Words (Fixed order)
+        vocabData.forEach(item => {
+            const wordEl = document.createElement('div');
+            wordEl.className = 'match-item word';
+            wordEl.dataset.matchId = item.id;
+            wordEl.innerText = item.word;
+            wordEl.onclick = () => handleMatchClick(wordEl, 'word');
+            wordsCol.appendChild(wordEl);
+        });
+
+        // Render Definitions (Shuffled)
+        const shuffledDefs = [...vocabData].sort(() => Math.random() - 0.5);
+        shuffledDefs.forEach(item => {
+            const defEl = document.createElement('div');
+            defEl.className = 'match-item def';
+            defEl.dataset.matchId = item.id;
+            defEl.innerText = item.def;
+            defEl.onclick = () => handleMatchClick(defEl, 'def');
+            defsCol.appendChild(defEl);
+        });
+    }
+
+    let selectedWord = null;
+    let selectedDef = null;
+
+    function handleMatchClick(element, type) {
+        if (element.classList.contains('matched')) return;
+
+        // Visual selection
+        if (type === 'word') {
+            if (selectedWord) selectedWord.classList.remove('selected');
+            selectedWord = element;
+            selectedWord.classList.add('selected');
+        } else {
+            if (selectedDef) selectedDef.classList.remove('selected');
+            selectedDef = element;
+            selectedDef.classList.add('selected');
+        }
+
+        // Check Match
+        if (selectedWord && selectedDef) {
+            if (selectedWord.dataset.matchId === selectedDef.dataset.matchId) {
+                // Correct Match
+                selectedWord.classList.replace('selected', 'matched');
+                selectedDef.classList.replace('selected', 'matched');
+                selectedWord = null;
+                selectedDef = null;
+            } else {
+                // Wrong Match
+                selectedWord.classList.remove('selected');
+                selectedDef.classList.remove('selected');
+                selectedWord.classList.add('wrong');
+                selectedDef.classList.add('wrong');
+                
+                const tempW = selectedWord;
+                const tempD = selectedDef;
+                setTimeout(() => {
+                    tempW.classList.remove('wrong');
+                    tempD.classList.remove('wrong');
+                }, 500);
+
+                selectedWord = null;
+                selectedDef = null;
+            }
+        }
+    }
+
+    // Initialize Matching game on load
+    renderMatchingGame();
+
+    // QUIZ LOGIC
+    function checkAnswer(btn, isCorrect, questionId) {
+        const questionDiv = document.getElementById(questionId);
+        const buttons = questionDiv.querySelectorAll('.option-btn');
+        const feedback = document.getElementById(`feedback-${questionId}`);
+
+        buttons.forEach(b => {
+            b.disabled = true;
+            b.style.cursor = 'not-allowed';
+            b.style.opacity = '0.7';
+        });
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedback.style.display = 'block';
+            feedback.style.color = '#28a745';
+            
+            if(feedback.innerText.trim() === '') {
+                feedback.innerText = '✨ Correct! Well done.';
+            } else {
+                feedback.innerHTML = '✨ Correct! ' + feedback.innerHTML;
+            }
+        } else {
+            btn.classList.add('wrong');
+            feedback.style.display = 'block';
+            feedback.style.color = 'var(--accent)';
+            
+            if(feedback.innerText.trim() === '') {
+                feedback.innerText = '❌ Incorrect. The right answer is highlighted in green.';
+            } else {
+                feedback.innerHTML = '❌ Incorrect. ' + feedback.innerHTML;
+            }
+            
+            buttons.forEach(b => {
+                if (b.getAttribute('onclick').includes('true')) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+    }
+
+    // TOGGLE NOTES LOGIC
+    function toggleNotes(id) {
+        const notesDiv = document.getElementById(id);
+        if (notesDiv.style.display === 'block') {
+            notesDiv.style.display = 'none';
+        } else {
+            notesDiv.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
